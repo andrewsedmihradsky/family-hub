@@ -1,0 +1,401 @@
+{
+ "week": "2026-12-13",
+ "weekLabel": "December 13",
+ "updated": "December 12",
+ "meals": [
+  [
+   "Sunday",
+   "Simple Chicken Tacos",
+   "Chicken",
+   30,
+   "https://smittenkitchen.com/2026/09/simple-chicken-tacos/"
+  ],
+  [
+   "Monday",
+   "Sesame Soy Dumpling Salad",
+   "Vegetarian",
+   35,
+   "https://simplehomeedit.com/recipe/sesame-soy-dumpling-salad/"
+  ],
+  [
+   "Tuesday",
+   "Fish and Chips",
+   "Fish",
+   35,
+   ""
+  ],
+  [
+   "Wednesday",
+   "Oven-baked Chicken Kebabs",
+   "Chicken",
+   35,
+   "https://simplehomeedit.com/recipe/juicy-oven-baked-chicken-kebabs/"
+  ],
+  [
+   "Sun or Mon",
+   "Cinnamon Roll Cookies",
+   "Baking",
+   null,
+   "https://bromabakery.com/cinnamon-roll-cookies/"
+  ],
+  [
+   "Sun or Mon",
+   "Confetti Cookies",
+   "Baking",
+   null,
+   "https://smittenkitchen.com/2016/05/confetti-cookies/"
+  ]
+ ],
+ "shop": [
+  [
+   "Meat & fish",
+   "Boneless skinless chicken thighs",
+   "1 lb",
+   "Tacos"
+  ],
+  [
+   "Meat & fish",
+   "Ground chicken",
+   "2¼ lb",
+   "Kebabs"
+  ],
+  [
+   "Meat & fish",
+   "White fish fillets (cod or haddock)",
+   "1½ lb",
+   "Fish and chips"
+  ],
+  [
+   "Produce",
+   "Red onions",
+   "2 (1¼ needed)",
+   "Tacos, dumpling salad, kebabs"
+  ],
+  [
+   "Produce",
+   "Yellow onion",
+   "1",
+   "Kebabs"
+  ],
+  [
+   "Produce",
+   "Garlic",
+   "1 head",
+   "Tacos, dumpling salad, kebabs"
+  ],
+  [
+   "Produce",
+   "Cilantro",
+   "1 bunch",
+   "Tacos, dumpling salad, kebabs"
+  ],
+  [
+   "Produce",
+   "Flat-leaf parsley",
+   "1 bunch (2 tbsp needed)",
+   "Kebabs"
+  ],
+  [
+   "Produce",
+   "Avocado",
+   "1",
+   "Tacos"
+  ],
+  [
+   "Produce",
+   "Red cabbage",
+   "1 small head (1 cup needed)",
+   "Tacos"
+  ],
+  [
+   "Produce",
+   "Green cabbage",
+   "1 small head (5 cups shredded)",
+   "Dumpling salad, slaw"
+  ],
+  [
+   "Produce",
+   "Green onions",
+   "1 bunch (3 needed)",
+   "Dumpling salad"
+  ],
+  [
+   "Produce",
+   "Fresh ginger",
+   "1 small knob (1 tsp)",
+   "Dumpling salad"
+  ],
+  [
+   "Produce",
+   "Mini cucumber",
+   "1",
+   "Dumpling salad"
+  ],
+  [
+   "Produce",
+   "Cherry tomatoes",
+   "7 oz (1⅓ cups)",
+   "Kebabs"
+  ],
+  [
+   "Produce",
+   "Lemons",
+   "2",
+   "Fish and chips, kebabs"
+  ],
+  [
+   "Produce",
+   "Russet potatoes",
+   "2 lb",
+   "Fish and chips"
+  ],
+  [
+   "Produce",
+   "Carrot",
+   "1",
+   "Slaw"
+  ],
+  [
+   "Dairy & eggs",
+   "Eggs",
+   "3",
+   "Fish and chips, both cookies"
+  ],
+  [
+   "Dairy & eggs",
+   "Unsalted butter",
+   "1½ cups + 2 tbsp",
+   "Both cookies"
+  ],
+  [
+   "Dairy & eggs",
+   "Cream cheese",
+   "¼ cup + 1 tbsp",
+   "Both cookies"
+  ],
+  [
+   "Dairy & eggs",
+   "Plain Greek yogurt",
+   "½ cup",
+   "Kebabs"
+  ],
+  [
+   "Refrigerated",
+   "Hummus (optional)",
+   "1 tub",
+   "Kebabs"
+  ],
+  [
+   "Frozen",
+   "Vegetable dumplings or gyoza",
+   "24",
+   "Dumpling salad"
+  ],
+  [
+   "Bread & tortillas",
+   "Small flour tortillas",
+   "8",
+   "Tacos"
+  ],
+  [
+   "Bread & tortillas",
+   "Flatbreads",
+   "6",
+   "Kebabs"
+  ],
+  [
+   "Canned & jarred",
+   "Chicken broth",
+   "⅔ cup",
+   "Tacos"
+  ],
+  [
+   "Canned & jarred",
+   "Tomato paste",
+   "2 tbsp",
+   "Kebabs"
+  ],
+  [
+   "Canned & jarred",
+   "Tamari or soy sauce",
+   "3 tbsp",
+   "Dumpling salad"
+  ],
+  [
+   "Canned & jarred",
+   "Crispy chili oil (optional)",
+   "1 jar",
+   "Dumpling salad"
+  ],
+  [
+   "Canned & jarred",
+   "Tartar sauce (optional)",
+   "1 jar",
+   "Fish and chips"
+  ],
+  [
+   "Pantry",
+   "Rice wine vinegar",
+   "2 tbsp",
+   "Dumpling salad"
+  ],
+  [
+   "Pantry",
+   "Sesame oil",
+   "1 tbsp",
+   "Dumpling salad"
+  ],
+  [
+   "Pantry",
+   "Panko breadcrumbs",
+   "1 cup",
+   "Fish and chips"
+  ],
+  [
+   "Spices",
+   "Toasted sesame seeds",
+   "1 tbsp",
+   "Dumpling salad"
+  ],
+  [
+   "Spices",
+   "Sumac",
+   "½ tsp",
+   "Kebabs"
+  ],
+  [
+   "Snacks",
+   "Roasted peanuts",
+   "¼ cup",
+   "Dumpling salad"
+  ],
+  [
+   "Baking",
+   "Rainbow sprinkles",
+   "1 cup",
+   "Confetti cookies"
+  ],
+  [
+   "Baking",
+   "Icing sugar",
+   "1 cup",
+   "Cinnamon roll cookies"
+  ]
+ ],
+ "games": [
+  [
+   "Buffalo Bills",
+   "2026-12-13T20:20",
+   "at Green Bay Packers",
+   "8:20 p.m. · NBC"
+  ],
+  [
+   "Buffalo Bills",
+   "2026-12-19T20:20",
+   "vs Chicago Bears",
+   "8:20 p.m. · Highmark Stadium"
+  ],
+  [
+   "Buffalo Bills",
+   "2026-12-25T16:30",
+   "at Denver Broncos",
+   "Christmas, 4:30 p.m. · Netflix"
+  ],
+  [
+   "Buffalo Bills",
+   "2027-01-03T13:00",
+   "at Miami Dolphins",
+   "1 p.m."
+  ],
+  [
+   "Buffalo Bills",
+   "2027-01-10T13:00",
+   "vs New York Jets",
+   "1 p.m. · last regular-season game"
+  ],
+  [
+   "Toronto Blue Jays",
+   "2027-02-19",
+   "at Pittsburgh Pirates",
+   "First spring training game, Bradenton"
+  ],
+  [
+   "Toronto Blue Jays",
+   "2027-03-25",
+   "at New York Yankees",
+   "Opening Day"
+  ],
+  [
+   "Toronto Blue Jays",
+   "2027-04-02",
+   "vs Seattle Mariners",
+   "Home opener, Rogers Centre"
+  ],
+  [
+   "Canada men's soccer",
+   "2027-03-25",
+   "Nations League semifinal",
+   "Opponent TBD · Los Angeles"
+  ],
+  [
+   "Canada women's soccer",
+   "2027-02-28T14:00",
+   "vs USA",
+   "HerLENS Cup, 2 p.m. · Orlando"
+  ],
+  [
+   "Canada women's soccer",
+   "2027-03-03T16:00",
+   "vs Japan",
+   "HerLENS Cup, 4 p.m. · Cincinnati"
+  ],
+  [
+   "Canada women's soccer",
+   "2027-03-06T12:30",
+   "vs Korea Republic",
+   "HerLENS Cup, 12:30 p.m. · Harrison, NJ"
+  ],
+  [
+   "Canada men's rugby",
+   "2027-10-04T04:45",
+   "vs Argentina",
+   "Rugby World Cup opener, 4:45 a.m. · Brisbane"
+  ],
+  [
+   "All Blacks",
+   "2027-04-25",
+   "vs Australia",
+   "Anzac Day Bledisloe Cup · Brisbane"
+  ],
+  [
+   "All Blacks",
+   "2027-07-10",
+   "vs South Africa",
+   "Auckland (NZ date)"
+  ],
+  [
+   "All Blacks",
+   "2027-07-17",
+   "vs South Africa",
+   "Christchurch (NZ date)"
+  ],
+  [
+   "All Blacks",
+   "2027-08-07",
+   "vs Australia",
+   "Bledisloe Cup · Auckland (NZ date)"
+  ],
+  [
+   "All Blacks",
+   "2027-09-17",
+   "vs Scotland",
+   "Dunedin (NZ date)"
+  ],
+  [
+   "All Blacks",
+   "2027-10-02",
+   "vs Chile",
+   "Rugby World Cup opener · Perth (NZ date)"
+  ]
+ ]
+}
