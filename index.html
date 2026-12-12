@@ -185,16 +185,16 @@ main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;pad
     <div class="col2">
     <section class="card games" aria-label="Games and news">
       <div class="tabs" role="tablist">
-        <button type="button" role="tab" id="tabGames" aria-selected="true" aria-controls="paneGames">Next games</button>
-        <button type="button" role="tab" id="tabNews" aria-selected="false" aria-controls="paneNews">Canadian news</button>
+        <button type="button" role="tab" id="tabNews" aria-selected="true" aria-controls="paneNews">Canadian news</button>
+        <button type="button" role="tab" id="tabGames" aria-selected="false" aria-controls="paneGames">Next games</button>
       </div>
-      <div class="pane" id="paneGames" role="tabpanel" aria-labelledby="tabGames">
-        <ul id="games"></ul>
-        <p class="note" style="margin-top:6px" id="gamesNote">Games in the next 7 days. Times ET.</p>
-      </div>
-      <div class="pane" id="paneNews" role="tabpanel" aria-labelledby="tabNews" hidden>
+      <div class="pane" id="paneNews" role="tabpanel" aria-labelledby="tabNews">
         <ul id="news"><li class="note">Loading headlines…</li></ul>
         <p class="note" style="margin-top:6px" id="newsNote">Top 5 stories from CBC News. Updates every 30 minutes.</p>
+      </div>
+      <div class="pane" id="paneGames" role="tabpanel" aria-labelledby="tabGames" hidden>
+        <ul id="games"></ul>
+        <p class="note" style="margin-top:6px" id="gamesNote">Games in the next 7 days. Times ET.</p>
       </div>
     </section>
     </div>
