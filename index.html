@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Family hub</title>
-<meta name="claude:search" content="A wall-tablet family hub for a kiosk browser. It shows a large clock and date, live weather with a five-day forecast, a search bar, today's planned meal with recipe link, swipeable through the week, buttons that open music, smart-home, lighting and assistant apps, a swim spa maintenance reminder, weather alerts, a commute time, a guest Wi-Fi code, the next team practice or game, the next game for favourite sports teams and live Canadian news headlines, under a daily "on this day" history fact. Dark night-blue panels with coral accents, like a home dashboard or smart display.">
+<meta name="claude:search" content="A wall-tablet family hub for a kiosk browser. It shows a large clock and date, live weather with a five-day forecast, a search bar, today's planned meal with recipe link, swipeable through the week, buttons that open music, smart-home, lighting and assistant apps, a swim spa maintenance reminder, weather alerts, a commute time, a guest Wi-Fi code, the next team practice or game, the next game for favourite sports teams and live Canadian news headlines. Dark night-blue panels with coral accents, like a home dashboard or smart display.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -36,8 +36,9 @@ h2{font-size:15px;font-weight:600;color:var(--mute);margin:0 0 10px}
 
 <style>
 body{display:flex;flex-direction:column}
-main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;padding:0 14px 14px;flex:1;min-height:0}
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;padding:14px;flex:1;min-height:0}
 .alerts{display:grid;gap:6px;margin:14px 14px 0;flex:none}
+.alerts:not([hidden])+main{padding-top:10px}
 .alerts[hidden]{display:none}
 .alerts a{display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:16px;text-decoration:none;color:#111;background:#ffd84d;font-weight:700;font-size:17px;min-height:48px}
 .alerts a.orange{background:#ff9f43}
@@ -45,10 +46,6 @@ main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;pad
 .alerts b{flex:none;font-size:13px;border-radius:10px;padding:3px 9px;background:rgba(0,0,0,.15)}
 .alerts span{flex:1}
 .alerts small{flex:none;font-size:14px;font-weight:600}
-.tip{display:flex;align-items:center;gap:12px;margin:14px 14px 14px;padding:10px 16px;border-radius:18px;background:light-dark(#ecebfb,#24224a);color:var(--ink);text-decoration:none;min-height:52px;flex:none}
-.tip b{flex:none;font-size:13px;font-weight:700;color:#fff;background:#5b54d6;border-radius:10px;padding:4px 10px}
-.tip span{flex:1;font-size:17px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tip small{flex:none;font-size:14px;font-weight:600;color:light-dark(#5b54d6,#b3aefc);white-space:nowrap}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr);height:auto}}
 .hero{background:var(--hero);color:#fff;border-radius:22px;padding:14px 18px;display:flex;flex-direction:column;gap:8px;border:0;position:relative;overflow:hidden;flex:none}
 .hero::after{content:"";position:absolute;right:-80px;top:-80px;width:190px;height:190px;border-radius:50%;background:var(--coral);opacity:.9}
@@ -93,7 +90,6 @@ main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;pad
 @media(max-width:900px){#mealList{max-height:420px}}
 </style>
 <div class="alerts" id="alerts" hidden></div>
-<a class="tip" id="tip" href="https://en.wikipedia.org/wiki/Octopus"><b id="tipLabel">Did you know?</b><span id="tipText">Octopuses have three hearts and blue blood.</span><small>Read more ›</small></a>
 <main>
 <div class="left">
 <section class="hero" aria-label="Clock and weather">
@@ -441,64 +437,7 @@ async function loadData(){
 }
 loadData();setInterval(loadData,60*60*1000);
 
-/* Daily trivia across many topics: one per day, rotating (31 facts, about a month without repeats). [fact, article] */
-const TIPS=[
-["Octopuses have three hearts and blue blood.","https://en.wikipedia.org/wiki/Octopus"],
-["Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.","https://en.wikipedia.org/wiki/Cleopatra"],
-["In a room of just 23 people, the odds are better than even that two share a birthday.","https://en.wikipedia.org/wiki/Birthday_problem"],
-["Canada has the longest coastline of any country in the world.","https://en.wikipedia.org/wiki/Geography_of_Canada"],
-["The dot over a lowercase i or j is called a tittle.","https://en.wikipedia.org/wiki/Tittle"],
-["A day on Venus is longer than a year on Venus.","https://en.wikipedia.org/wiki/Venus"],
-["Basketball was invented in 1891 by a Canadian, James Naismith.","https://en.wikipedia.org/wiki/James_Naismith"],
-["Botanically, bananas are berries, but strawberries are not.","https://en.wikipedia.org/wiki/Berry_(botany)"],
-["The Mona Lisa has no visible eyebrows or eyelashes.","https://en.wikipedia.org/wiki/Mona_Lisa"],
-["Babies are born with about 300 bones; adults have 206.","https://en.wikipedia.org/wiki/Human_skeleton"],
-["The Anglo-Zanzibar War of 1896 lasted less than an hour, the shortest war on record.","https://en.wikipedia.org/wiki/Anglo-Zanzibar_War"],
-["Tardigrades, tiny animals under a millimetre long, can survive the vacuum of space.","https://en.wikipedia.org/wiki/Tardigrade"],
-["The first website went live in 1991, and you can still visit it today.","https://en.wikipedia.org/wiki/World_Wide_Web"],
-["Russia stretches across 11 time zones.","https://en.wikipedia.org/wiki/Time_in_Russia"],
-["Beethoven wrote his Ninth Symphony after he had gone almost completely deaf.","https://en.wikipedia.org/wiki/Ludwig_van_Beethoven"],
-["Peanuts are not nuts: they are legumes, like peas and beans.","https://en.wikipedia.org/wiki/Peanut"],
-["In 1992 the Blue Jays became the first team from outside the US to win the World Series.","https://en.wikipedia.org/wiki/1992_World_Series"],
-["A teaspoon of neutron star would weigh billions of tonnes on Earth.","https://en.wikipedia.org/wiki/Neutron_star"],
-["The University of Oxford was teaching students before the Aztec capital Tenochtitlan was founded.","https://en.wikipedia.org/wiki/University_of_Oxford"],
-["Water expands by about 9% when it freezes, which is why ice floats.","https://en.wikipedia.org/wiki/Properties_of_water"],
-["The Hawaiian alphabet has only 13 letters.","https://en.wikipedia.org/wiki/Hawaiian_alphabet"],
-["Insulin was discovered in Toronto in 1921 by Frederick Banting and Charles Best.","https://en.wikipedia.org/wiki/Frederick_Banting"],
-["Wombats produce cube-shaped poop.","https://en.wikipedia.org/wiki/Wombat"],
-["Diamonds and pencil graphite are both made of pure carbon.","https://en.wikipedia.org/wiki/Allotropes_of_carbon"],
-["The Buffalo Bills are the only NFL team to play in four Super Bowls in a row.","https://en.wikipedia.org/wiki/Buffalo_Bills"],
-["Lake Baikal in Siberia holds about a fifth of the world's unfrozen fresh surface water.","https://en.wikipedia.org/wiki/Lake_Baikal"],
-["A googol is a 1 followed by 100 zeros, and it inspired the name Google.","https://en.wikipedia.org/wiki/Googol"],
-["Sunlight takes about 8 minutes to reach Earth.","https://en.wikipedia.org/wiki/Sunlight"],
-["Alexander Graham Bell made some of the first long-distance phone calls in Brantford, Ontario, in 1876.","https://en.wikipedia.org/wiki/Alexander_Graham_Bell"],
-["A group of flamingos is called a flamboyance.","https://en.wikipedia.org/wiki/Flamingo"],
-["The All Blacks' best-known haka, Ka Mate, was composed in the 1820s by the chief Te Rauparaha.","https://en.wikipedia.org/wiki/Ka_Mate"]
-];
-/* Each day shows a different "on this day" event from Wikipedia. Each calendar date has hundreds of events, and the hub moves one
-   step down that date's list each year, so a fact does not come back for well over a century. The list above is the offline fallback. */
-let tipDay='';
-async function drawTip(){
-  const d=new Date(),key=d.toDateString();if(key===tipDay)return;
-  const mm=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0');
-  try{
-    const r=await fetch(`https://en.wikipedia.org/api/rest_v1/feed/onthisday/events/${mm}/${dd}`);
-    if(!r.ok)throw 0;
-    const ev=((await r.json()).events||[]).filter(e=>e.text&&e.year&&e.pages&&e.pages[0]&&e.pages[0].content_urls).sort((a,b)=>a.year-b.year||a.text.localeCompare(b.text));
-    if(!ev.length)throw 0;
-    const e=ev[(d.getFullYear()-2026)%ev.length];
-    const yr=e.year<0?(-e.year)+' BC':e.year;
-    $('tipLabel').textContent='On this day in '+yr;
-    $('tipText').textContent=e.text;
-    $('tip').href=e.pages[0].content_urls.desktop.page;
-  }catch(err){
-    const day=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(2026,0,1))/864e5);
-    const t=TIPS[((day%TIPS.length)+TIPS.length)%TIPS.length];
-    $('tipLabel').textContent='Did you know?';$('tipText').textContent=t[0];$('tip').href=t[1];
-  }
-  tipDay=key;
-}
-drawTip();setInterval(drawTip,30*60*1000);
+
 
 /* Swim spa reminder, from the Swim Spa Weekly Maintenance Schedule: Saturday test and balance, Sunday clean and shock, Wednesday quick check, monthly filter soak on the first weekend. */
 function drawSpa(){
