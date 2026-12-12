@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Family hub</title>
-<meta name="claude:search" content="A wall-tablet family hub for a kiosk browser. It shows a large clock and date, live weather with a five-day forecast, a search bar, a list of the week's planned meals with recipe links, big buttons that open music, smart-home and assistant apps, a check-off shopping list grouped by store section, the next game for favourite sports teams and live Canadian news headlines, under a daily trivia fact. Dark night-blue panels with coral accents, like a home dashboard or smart display.">
+<meta name="claude:search" content="A wall-tablet family hub for a kiosk browser. It shows a large clock and date, live weather with a five-day forecast, a search bar, a list of the week's planned meals with recipe links, big buttons that open music, smart-home and assistant apps, a check-off shopping list grouped by store section, the next game for favourite sports teams and live Canadian news headlines, under a daily "on this day" history fact. Dark night-blue panels with coral accents, like a home dashboard or smart display.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -39,28 +39,27 @@ body{display:flex;flex-direction:column}
 main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;padding:0 14px 14px;flex:1;min-height:0}
 .tip{display:flex;align-items:center;gap:12px;margin:14px 14px 14px;padding:10px 16px;border-radius:18px;background:light-dark(#ecebfb,#24224a);color:var(--ink);text-decoration:none;min-height:52px;flex:none}
 .tip b{flex:none;font-size:13px;font-weight:700;color:#fff;background:#5b54d6;border-radius:10px;padding:4px 10px}
-.tip span{flex:1;font-size:17px;font-weight:600;line-height:1.3}
+.tip span{flex:1;font-size:17px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tip small{flex:none;font-size:14px;font-weight:600;color:light-dark(#5b54d6,#b3aefc);white-space:nowrap}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr);height:auto}}
-.hero{background:var(--hero);color:#fff;border-radius:26px;padding:20px 24px;display:flex;flex-direction:column;gap:12px;border:0;position:relative;overflow:hidden;flex:none}
-.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:230px;height:230px;border-radius:50%;background:var(--coral);opacity:.9}
+.hero{background:var(--hero);color:#fff;border-radius:22px;padding:14px 18px;display:flex;flex-direction:column;gap:8px;border:0;position:relative;overflow:hidden;flex:none}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:190px;height:190px;border-radius:50%;background:var(--coral);opacity:.9}
 .hero>*{position:relative;z-index:1}
-#greet{font-size:18px;color:#c9d4ee;margin:0}
-#time{font-size:clamp(56px,7vw,92px);font-weight:800;line-height:1;letter-spacing:-.02em}
-#time small{font-size:.32em;font-weight:600;margin-left:8px;color:#c9d4ee}
-#date{font-size:21px;font-weight:600;margin-top:4px}
-.now{display:flex;align-items:center;gap:14px}
-.now svg{width:68px;height:68px;flex:none}
-#temp{font-size:44px;font-weight:800;line-height:1}
-#cond{font-size:17px;color:#dbe3f5}
-#hilo{font-size:14px;color:#aebbd8}
-.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;background:rgba(255,255,255,.07);border-radius:16px;padding:8px 6px;text-align:center}
-.days b{display:block;font-size:13px;color:#c9d4ee;font-weight:600}
-.days svg{width:30px;height:30px;margin:2px auto}
-.days span{font-size:15px}
+#time{font-size:clamp(44px,5vw,64px);font-weight:800;line-height:1;letter-spacing:-.02em}
+#time small{font-size:.35em;font-weight:600;margin-left:6px;color:#c9d4ee}
+#date{font-size:17px;font-weight:600;margin-top:2px}
+.now{display:flex;align-items:center;gap:10px}
+.now svg{width:44px;height:44px;flex:none}
+#temp{font-size:30px;font-weight:800;line-height:1}
+#cond{font-size:16px;color:#dbe3f5}
+#hilo{font-size:13px;color:#aebbd8}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:rgba(255,255,255,.07);border-radius:14px;padding:4px;text-align:center}
+.days div{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}
+.days b{font-size:13px;color:#c9d4ee;font-weight:600}
+.days svg{width:22px;height:22px}
+.days span{font-size:13px}
 .days i{font-style:normal;color:#93a2c4}
-#wmsg{font-size:13px;color:#c9d4ee}
-.hero .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.hero .row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
 .ghost{background:rgba(255,255,255,.12);color:#fff;border-radius:14px;padding:0 16px;font-size:15px;font-weight:600}
 </style>
 <style>
@@ -79,28 +78,24 @@ main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;pad
 #mealList em{font-style:normal;font-size:13px;font-weight:700;color:#fff;background:var(--coral);border-radius:8px;padding:3px 8px;white-space:nowrap;min-width:92px;text-align:center}
 @media(max-width:900px){#mealList{max-height:420px}}
 </style>
-<a class="tip" id="tip" href="https://en.wikipedia.org/wiki/Octopus"><b>Did you know?</b><span id="tipText">Octopuses have three hearts and blue blood.</span><small>Read more ›</small></a>
+<a class="tip" id="tip" href="https://en.wikipedia.org/wiki/Octopus"><b id="tipLabel">Did you know?</b><span id="tipText">Octopuses have three hearts and blue blood.</span><small>Read more ›</small></a>
 <main>
 <div class="left">
 <section class="hero" aria-label="Clock and weather">
-  <div class="row"><p id="greet">Good morning</p><button class="ghost" id="openSettings" type="button">Settings</button></div>
-  <div>
-    <div id="time">--:--</div>
-    <div id="date"></div>
-  </div>
+  <div class="row"><div><div id="time">--:--</div><div id="date"></div></div><button class="ghost" id="openSettings" type="button">Settings</button></div>
   <div class="now">
     <svg id="nowIcon"><use href="#w-part"/></svg>
-    <div><div id="temp">--°</div><div id="cond">Loading weather…</div><div id="hilo"></div></div>
+    <div><div><span id="temp">--°</span> <span id="cond">Loading weather…</span></div><div id="hilo"></div></div>
   </div>
   <div class="days" id="days"></div>
-  <div id="wmsg"></div>
+  <p id="greet" hidden></p><div id="wmsg" hidden></div>
 </section>
 <section class="card meals" aria-label="Meals">
   <div class="top">
     <h2>This week's meals</h2>
   </div>
   <ul id="mealList"></ul>
-  <p class="note" style="margin-top:6px">From the Family Meal Planner, week of December 13. Tap a meal for its recipe.</p>
+  <p class="note" style="margin-top:6px" id="mealNote"></p>
 </section>
 </div>
 
@@ -195,7 +190,7 @@ main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;pad
       </div>
       <div class="pane" id="paneGames" role="tabpanel" aria-labelledby="tabGames">
         <ul id="games"></ul>
-        <p class="note" style="margin-top:6px">Games in the next 7 days. Times ET; schedules as of December 12.</p>
+        <p class="note" style="margin-top:6px" id="gamesNote">Games in the next 7 days. Times ET.</p>
       </div>
       <div class="pane" id="paneNews" role="tabpanel" aria-labelledby="tabNews" hidden>
         <ul id="news"><li class="note">Loading headlines…</li></ul>
@@ -234,7 +229,7 @@ dialog::backdrop{background:rgba(5,10,20,.6)}
 <dialog id="settings">
   <form class="dlg" method="dialog" id="setForm">
     <h3>Hub settings</h3>
-    <label>City for weather<input id="sCity" placeholder="e.g. Toronto"></label>
+    <label>City for weather<input id="sCity" placeholder="e.g. Hamilton, Ontario"></label>
     <label>Temperature units<select id="sUnit"><option value="celsius">°C</option><option value="fahrenheit">°F</option></select></label>
     <label>Google Calendar embed link (optional)<input id="sCal" placeholder="https://calendar.google.com/calendar/embed?src=…"><small>In Google Calendar on a computer: Settings → your calendar → Integrate calendar → copy the Public URL or Embed link. Shows your week on the hub.</small></label>
     <div class="row"><button class="btn light" value="cancel" type="submit">Cancel</button><button class="btn" id="saveSet" value="save" type="submit">Save</button></div>
@@ -246,7 +241,7 @@ dialog::backdrop{background:rgba(5,10,20,.6)}
 {
 const KEY='familyHub.v1';
 const DEF={
-  city:'Toronto',unit:'celsius',
+  city:'Hamilton, Ontario',unit:'celsius',
   recipes:'Allrecipes | https://www.allrecipes.com\nRicardo | https://www.ricardocuisine.com/en\nBudget Bytes | https://www.budgetbytes.com\nSerious Eats | https://www.seriouseats.com',
   cal:''
 };
@@ -285,7 +280,8 @@ function drawLinks(){
 }
 
 /* This week's meals, copied from the Family Meal Planner on 2026-12-12 (week of Dec 13). [when, name, protein, minutes, recipe url] */
-const MEALS=[
+let WEEK='2026-12-13',WEEKLABEL='December 13',ASOF='December 12';
+let MEALS=[
 ['Sunday','Simple Chicken Tacos','Chicken',30,'https://smittenkitchen.com/2026/09/simple-chicken-tacos/'],
 ['Monday','Sesame Soy Dumpling Salad','Vegetarian',35,'https://simplehomeedit.com/recipe/sesame-soy-dumpling-salad/'],
 ['Tuesday','Fish and Chips','Fish',35,''],
@@ -293,14 +289,18 @@ const MEALS=[
 ['Sun or Mon','Cinnamon Roll Cookies','Baking',null,'https://bromabakery.com/cinnamon-roll-cookies/'],
 ['Sun or Mon','Confetti Cookies','Baking',null,'https://smittenkitchen.com/2016/05/confetti-cookies/']
 ];
+function drawMeals(){
+$('mealNote').textContent=`From the Family Meal Planner, week of ${WEEKLABEL}. Tap a meal for its recipe.`;
 $('mealList').innerHTML=MEALS.map(m=>{
   const meta=[m[2],m[3]?m[3]+' min':''].filter(Boolean).join(' · ');
   const inner=`<em>${esc(m[0])}</em><b>${esc(m[1])}</b><span>${esc(meta)}</span>`;
   return `<li>${m[4]?`<a href="${esc(m[4])}">${inner}</a>`:`<div>${inner}</div>`}</li>`;
-}).join('');
+}).join('')||'<li class="note">No meals planned yet.</li>';
+}
+drawMeals();
 
 /* Shopping list: this week's (Dec 13) non-staple ingredients from the Family Meal Planner's Ingredients tab, combined. [section, item, amount, for] */
-const SHOP=[
+let SHOP=[
 ['Meat & fish','Boneless skinless chicken thighs','1 lb','Tacos'],
 ['Meat & fish','Ground chicken','2¼ lb','Kebabs'],
 ['Meat & fish','White fish fillets (cod or haddock)','1½ lb','Fish and chips'],
@@ -341,8 +341,8 @@ const SHOP=[
 ['Baking','Rainbow sprinkles','1 cup','Confetti cookies'],
 ['Baking','Icing sugar','1 cup','Cinnamon roll cookies']
 ];
-const SKEY='familyHub.shop.2026-12-13';
-let got={};try{got=JSON.parse(localStorage.getItem(SKEY)||'{}')}catch(e){}
+const skey=()=>'familyHub.shop.'+WEEK;
+let got={};const loadGot=()=>{got={};try{got=JSON.parse(localStorage.getItem(skey())||'{}')}catch(e){}};loadGot();
 function drawShop(){
   let last='',h='';
   SHOP.forEach((x,i)=>{
@@ -353,8 +353,8 @@ function drawShop(){
   const left=SHOP.length-Object.values(got).filter(Boolean).length;
   $('shopCount').textContent=left?`${left} of ${SHOP.length} items left`:'All done!';
 }
-$('shopList').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const i=b.dataset.s;got[i]=!got[i];try{localStorage.setItem(SKEY,JSON.stringify(got))}catch(err){}const st=$('shopList').scrollTop;drawShop();$('shopList').scrollTop=st});
-$('shopReset').addEventListener('click',()=>{got={};try{localStorage.removeItem(SKEY)}catch(e){}drawShop()});
+$('shopList').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const i=b.dataset.s;got[i]=!got[i];try{localStorage.setItem(skey(),JSON.stringify(got))}catch(err){}const st=$('shopList').scrollTop;drawShop();$('shopList').scrollTop=st});
+$('shopReset').addEventListener('click',()=>{got={};try{localStorage.removeItem(skey())}catch(e){}drawShop()});
 drawShop();
 $('shopPhone').addEventListener('click',()=>{
   const left=SHOP.filter((x,i)=>!got[i]);
@@ -370,7 +370,7 @@ $('qrClose').addEventListener('click',()=>{const d=$('qrDlg');if(d.close)d.close
 
 /* Upcoming games, from official schedules and news as of 2026-12-12. [team, colour, date (ET; "T" time if known), game, detail] */
 const TEAMS=[['Buffalo Bills','#00338d'],['Toronto Blue Jays','#134a8e'],['Canada men\'s soccer','#d80621'],['Canada women\'s soccer','#d80621'],['Canada men\'s rugby','#b8102b'],['Canada women\'s rugby','#b8102b'],['All Blacks','#111111']];
-const GAMES=[
+let GAMES=[
 ['Buffalo Bills','2026-12-13T20:20','at Green Bay Packers','8:20 p.m. · NBC'],
 ['Buffalo Bills','2026-12-19T20:20','vs Chicago Bears','8:20 p.m. · Highmark Stadium'],
 ['Buffalo Bills','2026-12-25T16:30','at Denver Broncos','Christmas, 4:30 p.m. · Netflix'],
@@ -419,8 +419,10 @@ const WC=c=>c===0?['sun','Clear']:c<=2?['part','Partly cloudy']:c===3?['cloud','
 const icon=(el,k)=>el.innerHTML=`<use href="#w-${k}"/>`;
 async function weather(){
   try{
-    const g=await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&name='+encodeURIComponent(S.city))).json();
-    const p=g.results&&g.results[0];if(!p)throw new Error('city');
+    const [nm,...rest]=S.city.split(',').map(x=>x.trim());const want=rest.join(' ').toLowerCase();
+    const g=await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=10&name='+encodeURIComponent(nm))).json();
+    const rs=g.results||[];
+    const p=rs.find(r=>want&&[r.admin1,r.country,r.country_code].some(v=>v&&want.includes(String(v).toLowerCase())))||rs.find(r=>r.country_code==='CA')||rs[0];if(!p)throw new Error('city');
     const w=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&current=temperature_2m,weather_code,apparent_temperature&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5&temperature_unit=${S.unit}`)).json();
     const [k,txt]=WC(w.current.weather_code);
     icon($('nowIcon'),k);
@@ -438,6 +440,21 @@ async function weather(){
   }
 }
 weather();setInterval(weather,15*60*1000);
+
+/* Weekly data: on GitHub Pages the hub reads data.json, which a scheduled task updates each week. The lists above are the fallback. */
+async function loadData(){
+  try{
+    const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+    const d=await r.json();
+    if(Array.isArray(d.meals))MEALS=d.meals;
+    if(Array.isArray(d.games))GAMES=d.games;
+    if(Array.isArray(d.shop)){const nw=d.week||WEEK;const changed=nw!==WEEK||JSON.stringify(d.shop)!==JSON.stringify(SHOP);SHOP=d.shop;if(nw!==WEEK){WEEK=nw;loadGot()}else if(changed){}}
+    if(d.weekLabel)WEEKLABEL=d.weekLabel;
+    if(d.updated)$('gamesNote').textContent='Games in the next 7 days. Times ET; updated '+d.updated+'.';
+    drawMeals();drawShop();drawGames();
+  }catch(e){}
+}
+loadData();setInterval(loadData,60*60*1000);
 
 /* Daily trivia across many topics: one per day, rotating (31 facts, about a month without repeats). [fact, article] */
 const TIPS=[
@@ -473,12 +490,30 @@ const TIPS=[
 ["A group of flamingos is called a flamboyance.","https://en.wikipedia.org/wiki/Flamingo"],
 ["The All Blacks' best-known haka, Ka Mate, was composed in the 1820s by the chief Te Rauparaha.","https://en.wikipedia.org/wiki/Ka_Mate"]
 ];
-function drawTip(){
-  const d=new Date(),day=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(2026,0,1))/864e5);
-  const t=TIPS[((day%TIPS.length)+TIPS.length)%TIPS.length];
-  $('tipText').textContent=t[0];$('tip').href=t[1];
+/* Each day shows a different "on this day" event from Wikipedia. Each calendar date has hundreds of events, and the hub moves one
+   step down that date's list each year, so a fact does not come back for well over a century. The list above is the offline fallback. */
+let tipDay='';
+async function drawTip(){
+  const d=new Date(),key=d.toDateString();if(key===tipDay)return;
+  const mm=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0');
+  try{
+    const r=await fetch(`https://en.wikipedia.org/api/rest_v1/feed/onthisday/events/${mm}/${dd}`);
+    if(!r.ok)throw 0;
+    const ev=((await r.json()).events||[]).filter(e=>e.text&&e.year&&e.pages&&e.pages[0]&&e.pages[0].content_urls).sort((a,b)=>a.year-b.year||a.text.localeCompare(b.text));
+    if(!ev.length)throw 0;
+    const e=ev[(d.getFullYear()-2026)%ev.length];
+    const yr=e.year<0?(-e.year)+' BC':e.year;
+    $('tipLabel').textContent='On this day in '+yr;
+    $('tipText').textContent=e.text;
+    $('tip').href=e.pages[0].content_urls.desktop.page;
+  }catch(err){
+    const day=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(2026,0,1))/864e5);
+    const t=TIPS[((day%TIPS.length)+TIPS.length)%TIPS.length];
+    $('tipLabel').textContent='Did you know?';$('tipText').textContent=t[0];$('tip').href=t[1];
+  }
+  tipDay=key;
 }
-drawTip();setInterval(drawTip,60*60*1000);
+drawTip();setInterval(drawTip,30*60*1000);
 
 /* Tabs */
 $('tabGames').parentElement.addEventListener('click',e=>{
