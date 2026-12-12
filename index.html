@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Family hub</title>
-<meta name="claude:search" content="A wall-tablet family hub for a kiosk browser. It shows a large clock and date, live weather with a five-day forecast, a search bar, a list of the week's planned meals with recipe links, big buttons that open music, smart-home and assistant apps, a check-off shopping list grouped by store section, the next game for favourite sports teams and live Canadian news headlines, under a daily "on this day" history fact. Dark night-blue panels with coral accents, like a home dashboard or smart display.">
+<meta name="claude:search" content="A wall-tablet family hub for a kiosk browser. It shows a large clock and date, live weather with a five-day forecast, a search bar, a list of the week's planned meals with recipe links, big buttons that open music, smart-home and assistant apps, a check-off shopping list grouped by store section, a swim spa maintenance reminder, the next game for favourite sports teams and live Canadian news headlines, under a daily "on this day" history fact. Dark night-blue panels with coral accents, like a home dashboard or smart display.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -141,8 +141,12 @@ main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;pad
 #shopList .got i{background:var(--coral);border-color:var(--coral)}
 #shopList .got b{text-decoration:line-through;color:var(--mute)}
 @media(max-width:900px){#shopList{max-height:480px}}
-.col2{display:flex;flex-direction:column;gap:14px;min-height:0}
+.col2{display:flex;flex-direction:column;gap:10px;min-height:0}
 .games{flex:1;min-height:0;display:flex;flex-direction:column}
+.spa{display:flex;align-items:center;gap:10px;flex:none;padding:8px 14px;min-height:44px;border-radius:16px;background:light-dark(#e3f4f7,#12323a);color:var(--ink);text-decoration:none}
+.spa b{flex:none;font-size:13px;font-weight:700;color:#fff;background:#118a9e;border-radius:10px;padding:3px 9px}
+.spa span{font-size:14px;line-height:1.3}
+.spa.due span{font-weight:700}
 .tabs{display:flex;gap:6px;margin-bottom:8px}
 .tabs button{flex:1;min-height:42px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:15px;font-weight:700;color:var(--mute)}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -183,6 +187,7 @@ main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;pad
       <p class="note" style="margin-top:6px">This week's ingredients from the Family Meal Planner, pantry staples left out. Tap to check off.</p>
     </section>
     <div class="col2">
+    <a class="spa" id="spa" href="https://claude.ai/artifact/6bo58bsjhssFJZKg7Ljb2q"><b>Swim spa</b><span id="spaText"></span></a>
     <section class="card games" aria-label="Games and news">
       <div class="tabs" role="tablist">
         <button type="button" role="tab" id="tabNews" aria-selected="true" aria-controls="paneNews">Canadian news</button>
@@ -514,6 +519,17 @@ async function drawTip(){
   tipDay=key;
 }
 drawTip();setInterval(drawTip,30*60*1000);
+
+/* Swim spa reminder, from the Swim Spa Weekly Maintenance Schedule: Saturday test and balance, Sunday clean and shock, Wednesday quick check, monthly filter soak on the first weekend. */
+function drawSpa(){
+  const d=new Date(),wd=d.getDay(),first=d.getDate()<=7;
+  const T={6:'Test and balance: strip test, bromine 3–5 ppm, pH 7.2–7.6',0:'Clean and shock: rinse filters, top up water, shock after the last soak',3:'Quick check: strip test for bromine and pH'};
+  let txt,due=false;
+  if(T[wd]){txt='Today: '+T[wd];due=true;if(first&&(wd===6||wd===0))txt+='. Monthly: soak the filters and test hardness'}
+  else{const nxt=[3,6].find(x=>x>wd)??3;txt='Next: '+(nxt===3?'Wednesday quick check':'Saturday test and balance')}
+  $('spaText').textContent=txt;$('spa').classList.toggle('due',due);
+}
+drawSpa();setInterval(drawSpa,30*60*1000);
 
 /* Tabs */
 $('tabGames').parentElement.addEventListener('click',e=>{
