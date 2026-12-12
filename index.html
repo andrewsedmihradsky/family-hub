@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Family hub</title>
-<meta name="claude:search" content="A wall-tablet family hub for a kiosk browser. It shows a large clock and date, live weather with a five-day forecast, a search bar, a list of the week's planned meals with recipe links, buttons that open music, smart-home, lighting and assistant apps, a swim spa maintenance reminder, weather alerts, a commute time, a guest Wi-Fi code, the next game for favourite sports teams and live Canadian news headlines, under a daily "on this day" history fact. Dark night-blue panels with coral accents, like a home dashboard or smart display.">
+<meta name="claude:search" content="A wall-tablet family hub for a kiosk browser. It shows a large clock and date, live weather with a five-day forecast, a search bar, a list of the week's planned meals with recipe links, buttons that open music, smart-home, lighting and assistant apps, a swim spa maintenance reminder, weather alerts, a commute time, a guest Wi-Fi code, the next team practice or game, the next game for favourite sports teams and live Canadian news headlines, under a daily "on this day" history fact. Dark night-blue panels with coral accents, like a home dashboard or smart display.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -140,6 +140,11 @@ main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;pad
 .mini{display:flex;align-items:center;gap:10px;padding:8px 14px;min-height:44px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;text-align:left;font-size:14px;line-height:1.3}
 .mini b{flex:none;font-size:13px;font-weight:700;color:#fff;background:#4b5b84;border-radius:10px;padding:3px 9px}
 #wifiBtn b{background:#2f7d4f}
+.team{display:flex;align-items:center;gap:10px;flex:none;padding:8px 14px;min-height:44px;border-radius:16px;background:light-dark(#fdecec,#3a1c1f);color:var(--ink)}
+.team[hidden]{display:none}
+.team b{flex:none;font-size:13px;font-weight:700;color:#fff;background:#c8323a;border-radius:10px;padding:3px 9px}
+.team span{font-size:14px;line-height:1.3}
+.team.soon span{font-weight:700}
 .spa{display:flex;align-items:center;gap:10px;flex:none;padding:8px 14px;min-height:44px;border-radius:16px;background:light-dark(#e3f4f7,#12323a);color:var(--ink);text-decoration:none}
 .spa b{flex:none;font-size:13px;font-weight:700;color:#fff;background:#118a9e;border-radius:10px;padding:3px 9px}
 .spa span{font-size:14px;line-height:1.3}
@@ -182,6 +187,7 @@ main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;pad
       <a class="mini" id="commute" href="https://www.google.com/maps/dir/?api=1&amp;destination=University+of+Toronto+Mississauga&amp;travelmode=driving"><b>UTM</b><span id="commuteText">Drive time…</span></a>
       <button class="mini" id="wifiBtn" type="button"><b>Wi-Fi</b><span>Guest Wi-Fi code</span></button>
     </div>
+    <div class="team" id="team" hidden><b>Soccer</b><span id="teamText"></span></div>
     <a class="spa" id="spa" href="https://claude.ai/artifact/6bo58bsjhssFJZKg7Ljb2q"><b>Swim spa</b><span id="spaText"></span></a>
     <section class="card games" aria-label="Games and news">
       <div class="tabs" role="tablist">
@@ -232,6 +238,7 @@ dialog::backdrop{background:rgba(5,10,20,.6)}
     <label>City for weather<input id="sCity" placeholder="e.g. Hamilton, Ontario"></label>
     <label>Temperature units<select id="sUnit"><option value="celsius">°C</option><option value="fahrenheit">°F</option></select></label>
     <label>Home address for the commute time (optional)<input id="sHome" placeholder="e.g. 123 Main St W, Hamilton"><small>Stays on this tablet only. Leave blank to measure from the centre of your weather city.</small></label>
+    <label>Team schedule passcode<input id="sTeam" type="password" autocomplete="off"><small>Unlocks the TeamSnap box. Saved on this tablet only.</small></label>
     <label>Guest Wi-Fi network name<input id="sSsid" autocomplete="off"></label>
     <label>Guest Wi-Fi password<input id="sWpass" type="password" autocomplete="off"><small>Saved on this tablet only, never on GitHub. Leave blank for an open network.</small></label>
     <label>Google Calendar embed link (optional)<input id="sCal" placeholder="https://calendar.google.com/calendar/embed?src=…"><small>In Google Calendar on a computer: Settings → your calendar → Integrate calendar → copy the Public URL or Embed link. Shows your week on the hub.</small></label>
@@ -246,7 +253,7 @@ const KEY='familyHub.v1';
 const DEF={
   city:'Hamilton, Ontario',unit:'celsius',
   recipes:'Allrecipes | https://www.allrecipes.com\nRicardo | https://www.ricardocuisine.com/en\nBudget Bytes | https://www.budgetbytes.com\nSerious Eats | https://www.seriouseats.com',
-  cal:'',home:'',ssid:'',wpass:''
+  cal:'',home:'',ssid:'',wpass:'',teamKey:''
 };
 let S={...DEF};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S={...DEF,...s}}catch(e){}
@@ -562,10 +569,41 @@ function nightMode(){
 }
 nightMode();setInterval(nightMode,60*1000);
 
+/* Next TeamSnap event. schedule.enc.json is locked (AES-GCM) by a scheduled task; the passcode lives only in this tablet's Settings. */
+let teamCache=null;
+const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function unlockTeam(){
+  const r=await fetch('schedule.enc.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
+  const e=await r.json();
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(S.teamKey),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(e.salt),iterations:e.iter||200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv)},key,b64(e.data));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+async function loadTeam(){
+  const box=$('team');
+  if(!S.teamKey||!(window.crypto&&crypto.subtle)){box.hidden=true;return}
+  try{teamCache=await unlockTeam();drawTeam()}
+  catch(e){box.hidden=false;box.classList.remove('soon');$('teamText').textContent='Schedule locked: check the team schedule passcode in Settings.'}
+}
+function drawTeam(){
+  const box=$('team');if(!teamCache)return;
+  const now=new Date();
+  const ev=(teamCache.events||[]).map(x=>({...x,d:new Date(x.start)})).filter(x=>!isNaN(x.d)&&x.d.getTime()+2*3600e3>now.getTime()).sort((a,b)=>a.d-b.d)[0];
+  if(!ev){box.hidden=true;return}
+  const day0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),evd=new Date(ev.d.getFullYear(),ev.d.getMonth(),ev.d.getDate());
+  const diff=Math.round((evd-day0)/864e5);
+  const when=diff===0?'Today':diff===1?'Tomorrow':ev.d.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'});
+  const bits=[ev.title,ev.arrive?'arrive '+ev.arrive:'',ev.place,ev.uniform?ev.uniform.toLowerCase()+' uniform':''].filter(Boolean);
+  $('teamText').textContent=when+': '+bits.join(' · ');
+  box.classList.toggle('soon',diff<=1);box.hidden=false;
+}
+loadTeam();setInterval(loadTeam,60*60*1000);setInterval(drawTeam,10*60*1000);
+
 /* Settings */
 const dlg=$('settings');
 $('openSettings').addEventListener('click',()=>{
-  $('sCity').value=S.city;$('sUnit').value=S.unit;$('sCal').value=S.cal;$('sHome').value=S.home||'';$('sSsid').value=S.ssid||'';$('sWpass').value=S.wpass||'';
+  $('sCity').value=S.city;$('sUnit').value=S.unit;$('sCal').value=S.cal;$('sHome').value=S.home||'';$('sSsid').value=S.ssid||'';$('sWpass').value=S.wpass||'';$('sTeam').value=S.teamKey||'';
   if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
 });
 $('setForm').addEventListener('submit',e=>{
@@ -575,8 +613,8 @@ $('setForm').addEventListener('submit',e=>{
   const city=$('sCity').value.trim()||DEF.city,unit=$('sUnit').value;
   const wx=city!==S.city||unit!==S.unit;
   const homeChanged=$('sHome').value.trim()!==(S.home||'');
-  Object.assign(S,{city,unit,cal:$('sCal').value.trim(),home:$('sHome').value.trim(),ssid:$('sSsid').value.trim(),wpass:$('sWpass').value});
-  save();drawLinks();if(wx)weather();if(homeChanged||wx){homePt=null;commute()}
+  Object.assign(S,{city,unit,cal:$('sCal').value.trim(),home:$('sHome').value.trim(),ssid:$('sSsid').value.trim(),wpass:$('sWpass').value,teamKey:$('sTeam').value.trim()});
+  save();drawLinks();if(wx)weather();if(homeChanged||wx){homePt=null;commute()}teamCache=null;loadTeam();
 });
 
 drawLinks();
