@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Family hub</title>
-<meta name="claude:search" content="A wall-tablet family hub for a kiosk browser. It shows a large clock and date, live weather with a five-day forecast, a search bar, today's planned meal with recipe link, swipeable through the week, buttons that open music, smart-home, lighting and assistant apps, a swim spa maintenance reminder, weather alerts, a commute time, a guest Wi-Fi code, the next team practice or game, the next game for favourite sports teams and live Canadian news headlines. Dark night-blue panels with coral accents, like a home dashboard or smart display.">
+<meta name="claude:search" content="A wall-tablet family hub for a kiosk browser. It shows a large clock and date, live weather with a five-day forecast, a search bar, today's planned meal with recipe link, swipeable through the week, buttons that open music, smart-home, lighting and assistant apps plus a word game, a swim spa maintenance reminder, weather alerts, a commute time, a guest Wi-Fi code, the next team practice or game, the next game for favourite sports teams and live Canadian news headlines. Dark night-blue panels with coral accents, like a home dashboard or smart display.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -116,7 +116,7 @@ main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;pad
 .search{display:flex;gap:10px}
 .search input{flex:1;height:56px;border-radius:16px;border:1px solid var(--line);background:var(--card);padding:0 18px;font-size:18px}
 .search button{background:var(--coral);color:#fff;border-radius:16px;padding:0 22px;font-weight:700}
-.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
 .app{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:10px;padding:6px 10px;min-height:48px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:15px}
 .app:active{transform:scale(.97)}
 .app span{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800;flex:none}
@@ -269,7 +269,8 @@ const APPS=[
   {n:'Spotify',c:'#1db954',l:'S',p:'com.spotify.music',u:'https://open.spotify.com/'},
   {n:'Home',c:'#4285f4',l:'H',p:'com.google.android.apps.chromecast.app',u:'https://home.google.com'},
   {n:'Govee',c:'#1f2a44',l:'G',p:'com.govee.home',u:'https://ca.govee.com/pages/govee-home-app'},
-  {n:'Claude',c:'#d97757',l:'C',p:'com.anthropic.claude',u:'https://claude.ai'}
+  {n:'Claude',c:'#d97757',l:'C',p:'com.anthropic.claude',u:'https://claude.ai'},
+  {n:'Wordle',c:'#6aaa64',l:'W',p:'',u:'https://www.nytimes.com/games/wordle/index.html'}
 ];
 /* Open an Android app: Fully Kiosk's JavaScript Interface first, then an Android intent link, then the website */
 const launch=(p,u)=>{
