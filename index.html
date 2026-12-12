@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Family hub</title>
-<meta name="claude:search" content="A wall-tablet family hub for a kiosk browser. It shows a large clock and date, live weather with a five-day forecast, a search bar, a list of the week's planned meals with recipe links, buttons that open music, smart-home, lighting and assistant apps, a swim spa maintenance reminder, weather alerts, a commute time, a guest Wi-Fi code, the next team practice or game, the next game for favourite sports teams and live Canadian news headlines, under a daily "on this day" history fact. Dark night-blue panels with coral accents, like a home dashboard or smart display.">
+<meta name="claude:search" content="A wall-tablet family hub for a kiosk browser. It shows a large clock and date, live weather with a five-day forecast, a search bar, today's planned meal with recipe link, swipeable through the week, buttons that open music, smart-home, lighting and assistant apps, a swim spa maintenance reminder, weather alerts, a commute time, a guest Wi-Fi code, the next team practice or game, the next game for favourite sports teams and live Canadian news headlines, under a daily "on this day" history fact. Dark night-blue panels with coral accents, like a home dashboard or smart display.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -78,12 +78,18 @@ main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;pad
 .chips{display:flex;gap:6px}
 .chips button{min-height:36px;padding:0 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:14px;font-weight:600}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#mealList{list-style:none;margin:0;padding:0;overflow:auto;flex:1;min-height:0}
-#mealList li{border-bottom:1px solid var(--line)}
-#mealList a,#mealList div{display:flex;align-items:center;gap:10px;padding:9px 2px;color:var(--ink);text-decoration:none;min-height:44px}
-#mealList b{flex:1;font-weight:600;font-size:16px}
-#mealList span{font-size:13px;color:var(--mute);white-space:nowrap}
-#mealList em{font-style:normal;font-size:13px;font-weight:700;color:#fff;background:var(--coral);border-radius:8px;padding:3px 8px;white-space:nowrap;min-width:92px;text-align:center}
+.mnav{display:flex;gap:6px}
+.mnav button{width:44px;height:40px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:22px;font-weight:700;line-height:1}
+.mnav button:disabled{opacity:.35}
+.mcar{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px}
+.mcar::-webkit-scrollbar{display:none}
+.mday{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.mday em{align-self:flex-start;font-style:normal;font-size:14px;font-weight:700;color:#fff;background:var(--coral);border-radius:8px;padding:3px 10px}
+.mday h3{margin:0;font-size:clamp(24px,2.6vw,32px);line-height:1.1}
+.mday .meta{color:var(--mute);font-size:15px}
+.mday .go{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:15px}
+.mday .extra{border-top:1px solid var(--line);padding-top:8px;font-size:15px}
+.mday .extra a{color:var(--ink)}
 @media(max-width:900px){#mealList{max-height:420px}}
 </style>
 <div class="alerts" id="alerts" hidden></div>
@@ -101,9 +107,10 @@ main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;pad
 </section>
 <section class="card meals" aria-label="Meals">
   <div class="top">
-    <h2>This week's meals</h2>
+    <h2 id="mealHead">Today's meal</h2>
+    <div class="mnav"><button type="button" id="mealPrev" aria-label="Previous day">‹</button><button type="button" id="mealNext" aria-label="Next day">›</button></div>
   </div>
-  <ul id="mealList"></ul>
+  <div id="mealList" class="mcar" tabindex="0" aria-label="Meals by day"></div>
   <p class="note" style="margin-top:6px" id="mealNote"></p>
 </section>
 </div>
@@ -297,17 +304,53 @@ let MEALS=[
 ['Monday','Sesame Soy Dumpling Salad','Vegetarian',35,'https://simplehomeedit.com/recipe/sesame-soy-dumpling-salad/'],
 ['Tuesday','Fish and Chips','Fish',35,''],
 ['Wednesday','Oven-baked Chicken Kebabs','Chicken',35,'https://simplehomeedit.com/recipe/juicy-oven-baked-chicken-kebabs/'],
+['Thursday','Dinner out','',null,''],
+['Friday','Leftovers or an easy night','',null,''],
+['Saturday','Dinner out','',null,''],
 ['Sun or Mon','Cinnamon Roll Cookies','Baking',null,'https://bromabakery.com/cinnamon-roll-cookies/'],
 ['Sun or Mon','Confetti Cookies','Baking',null,'https://smittenkitchen.com/2016/05/confetti-cookies/']
 ];
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+let mealIdx=0;
 function drawMeals(){
-$('mealNote').textContent=`From the Family Meal Planner, week of ${WEEKLABEL}. Tap a meal for its recipe.`;
-$('mealList').innerHTML=MEALS.map(m=>{
-  const meta=[m[2],m[3]?m[3]+' min':''].filter(Boolean).join(' · ');
-  const inner=`<em>${esc(m[0])}</em><b>${esc(m[1])}</b><span>${esc(meta)}</span>`;
-  return `<li>${m[4]?`<a href="${esc(m[4])}">${inner}</a>`:`<div>${inner}</div>`}</li>`;
-}).join('')||'<li class="note">No meals planned yet.</li>';
+  $('mealNote').textContent=`From the Family Meal Planner, week of ${WEEKLABEL}. Swipe or use the arrows for other days.`;
+  const [y,mo,dd]=WEEK.split('-').map(Number),start=new Date(y,mo-1,dd);
+  const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const days=DAYS.map((d,i)=>{
+    const date=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);
+    const dinner=MEALS.find(m=>m[0]===d),extras=MEALS.filter(m=>m[0]!==d&&m[0].slice(0,3)===d.slice(0,3)&&m[0].length<=12);
+    return {d,date,dinner,extras};
+  }).filter(x=>x.dinner||x.extras.length);
+  if(!days.length){$('mealList').innerHTML='<p class="note">No meals planned yet.</p>';$('mealHead').textContent="Today's meal";return}
+  const lbl=x=>{const n=Math.round((x.date-today)/864e5);return n===0?'Today':n===1?'Tomorrow':x.date.toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'})};
+  $('mealList').innerHTML=days.map(x=>{
+    const m=x.dinner;
+    const meta=m?[m[2],m[3]?m[3]+' min':''].filter(Boolean).join(' · '):'';
+    const main=m?`<h3>${esc(m[1])}</h3>${meta?`<div class="meta">${esc(meta)}</div>`:''}${m[4]?`<a class="go" href="${esc(m[4])}">Open recipe</a>`:''}`:'<h3>No dinner planned</h3>';
+    const ex=x.extras.map(e=>`<div class="extra">Also: ${e[4]?`<a href="${esc(e[4])}">${esc(e[1])}</a>`:esc(e[1])} <span class="meta">(${esc(e[0])})</span></div>`).join('');
+    return `<section class="mday" data-date="${x.date.getTime()}"><em>${esc(lbl(x))}</em>${main}${ex}</section>`;
+  }).join('');
+  let i=days.findIndex(x=>x.date>=today);if(i<0)i=days.length-1;
+  mealIdx=i;showMeal(false);
 }
+function showMeal(smooth){
+  const car=$('mealList'),kids=car.children;if(!kids.length)return;
+  mealIdx=Math.max(0,Math.min(kids.length-1,mealIdx));
+  car.scrollTo({left:kids[mealIdx].offsetLeft-car.offsetLeft,behavior:smooth?'smooth':'auto'});
+  updMealHead();
+}
+function updMealHead(){
+  const kids=$('mealList').children;const k=kids[mealIdx];if(!k)return;
+  const t=k.querySelector('em').textContent;
+  $('mealHead').textContent=t==='Today'?"Today's meal":t==='Tomorrow'?"Tomorrow's meal":'Meal for '+t.split(',')[0];
+  $('mealPrev').disabled=mealIdx===0;$('mealNext').disabled=mealIdx===kids.length-1;
+}
+$('mealPrev').addEventListener('click',()=>{mealIdx--;showMeal(true)});
+$('mealNext').addEventListener('click',()=>{mealIdx++;showMeal(true)});
+$('mealList').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){mealIdx--;showMeal(true)}if(e.key==='ArrowRight'){mealIdx++;showMeal(true)}});
+let mealT;$('mealList').addEventListener('scroll',()=>{clearTimeout(mealT);mealT=setTimeout(()=>{const car=$('mealList');mealIdx=Math.round(car.scrollLeft/car.clientWidth);updMealHead()},120)});
+const mealRO=new ResizeObserver(()=>showMeal(false));mealRO.observe($('mealList'));
+setInterval(()=>{const d=new Date().toDateString();if(d!==drawMeals.last){drawMeals.last=d;drawMeals()}},10*60*1000);
 drawMeals();
 
 /* Upcoming games, from official schedules and news as of 2026-12-12. [team, colour, date (ET; "T" time if known), game, detail] */
