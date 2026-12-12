@@ -138,7 +138,17 @@ main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;pad
 .side{display:flex;flex-direction:column;min-height:0}
 .two{flex:1;min-height:0;align-items:stretch;grid-template-columns:minmax(0,1fr)}
 .col2{display:flex;flex-direction:column;gap:10px;min-height:0}
-.games{flex:1;min-height:0;display:flex;flex-direction:column}
+.scard{flex:1;min-height:0;display:flex;flex-direction:column;padding:12px 16px}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.shead h2{margin:0}
+.sitem{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;gap:4px;overflow:hidden;color:var(--ink);text-decoration:none}
+.sitem b{font-size:clamp(17px,1.7vw,21px);line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sitem small{font-size:13px;color:var(--mute)}
+.sitem .tm{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;background:none;padding:0;border-radius:0}
+#games .sitem b{font-size:17px;-webkit-line-clamp:2}
+.scard .shead h2{font-size:15px}
+.scard .mnav button{height:36px;width:40px}
+.sitem .tm i{width:12px;height:12px;border-radius:50%;flex:none}
 .minis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;flex:none}
 .mini{display:flex;align-items:center;gap:10px;padding:8px 14px;min-height:44px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;text-align:left;font-size:14px;line-height:1.3}
 .mini b{flex:none;font-size:13px;font-weight:700;color:#fff;background:#4b5b84;border-radius:10px;padding:3px 9px}
@@ -152,22 +162,6 @@ main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;pad
 .spa b{flex:none;font-size:13px;font-weight:700;color:#fff;background:#118a9e;border-radius:10px;padding:3px 9px}
 .spa span{font-size:14px;line-height:1.3}
 .spa.due span{font-weight:700}
-.tabs{display:flex;gap:6px;margin-bottom:8px}
-.tabs button{flex:1;min-height:42px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:15px;font-weight:700;color:var(--mute)}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.pane{flex:1;min-height:0;display:flex;flex-direction:column}
-.pane[hidden]{display:none}
-#news{list-style:none;margin:0;padding:0;overflow:auto;flex:1;min-height:0}
-#news li{border-bottom:1px solid var(--line)}
-#news a{display:block;padding:9px 0;color:var(--ink);text-decoration:none}
-#news b{display:block;font-size:16px;font-weight:600;line-height:1.3}
-#news small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
-#games{list-style:none;margin:0;padding:0;overflow:auto;flex:1;min-height:0}
-#games li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}
-#games i{width:6px;align-self:stretch;border-radius:3px;flex:none}
-#games b{display:block;font-size:14px;font-weight:700}
-#games span{display:block;font-size:15px;line-height:1.3}
-#games small{display:block;font-size:13px;color:var(--mute)}
 @media(max-width:900px){#games{max-height:420px}}
 .add{display:flex;gap:8px;margin-top:10px}
 .add input{flex:1;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:0 14px;font-size:16px}
@@ -192,19 +186,15 @@ main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;pad
     </div>
     <div class="team" id="team" hidden><b>Soccer</b><span id="teamText"></span></div>
     <a class="spa" id="spa" href="https://claude.ai/artifact/6bo58bsjhssFJZKg7Ljb2q"><b>Swim spa</b><span id="spaText"></span></a>
-    <section class="card games" aria-label="Games and news">
-      <div class="tabs" role="tablist">
-        <button type="button" role="tab" id="tabNews" aria-selected="true" aria-controls="paneNews">Canadian news</button>
-        <button type="button" role="tab" id="tabGames" aria-selected="false" aria-controls="paneGames">Next games</button>
-      </div>
-      <div class="pane" id="paneNews" role="tabpanel" aria-labelledby="tabNews">
-        <ul id="news"><li class="note">Loading headlines…</li></ul>
-        <p class="note" style="margin-top:6px" id="newsNote">Top 5 stories from CBC News. Updates every 30 minutes.</p>
-      </div>
-      <div class="pane" id="paneGames" role="tabpanel" aria-labelledby="tabGames" hidden>
-        <ul id="games"></ul>
-        <p class="note" style="margin-top:6px" id="gamesNote">Games in the next 7 days. Times ET.</p>
-      </div>
+    <section class="card scard" aria-label="Canadian News">
+      <div class="shead"><h2 id="newsHead">Canadian News</h2><div class="mnav"><button type="button" id="newsPrev" aria-label="Previous story">‹</button><button type="button" id="newsNext" aria-label="Next story">›</button></div></div>
+      <div class="mcar" id="news" tabindex="0"><div class="sitem"><p class="note">Loading headlines…</p></div></div>
+      <p class="note" style="margin-top:2px" id="newsNote">Top 5 stories from CBC News</p>
+    </section>
+    <section class="card scard" aria-label="Next Games">
+      <div class="shead"><h2 id="gamesHead">Next Games</h2><div class="mnav"><button type="button" id="gamesPrev" aria-label="Previous game">‹</button><button type="button" id="gamesNext" aria-label="Next game">›</button></div></div>
+      <div class="mcar" id="games" tabindex="0"></div>
+      <p class="note" style="margin-top:2px" id="gamesNote">Next 7 days · times ET</p>
     </section>
     </div>
   </div>
@@ -374,15 +364,29 @@ let GAMES=[
 ['All Blacks','2027-10-02','vs Chile','Rugby World Cup opener · Perth (NZ date)']
 ];
 const gDate=d=>{const [a,t]=d.split('T');const [y,m,dd]=a.split('-').map(Number);const [h,mi]=(t||'23:59').split(':').map(Number);return new Date(y,m-1,dd,h,mi)};
+/* Swipeable one-at-a-time panels (news, games) with arrow buttons */
+function car(id,prev,next,onMove){
+  const c=$(id);let i=0;
+  const go=(n,sm)=>{const k=c.children;if(!k.length)return;i=Math.max(0,Math.min(k.length-1,n));c.scrollTo({left:k[i].offsetLeft-c.offsetLeft,behavior:sm?'smooth':'auto'});upd()};
+  const upd=()=>{const n=c.children.length;$(prev).disabled=i<=0;$(next).disabled=i>=n-1;onMove&&onMove(i,n)};
+  $(prev).addEventListener('click',()=>go(i-1,true));$(next).addEventListener('click',()=>go(i+1,true));
+  c.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(i-1,true);if(e.key==='ArrowRight')go(i+1,true)});
+  let t;c.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{i=Math.round(c.scrollLeft/c.clientWidth);upd()},120)});
+  const ro=new ResizeObserver(()=>go(i,false));ro.observe(c);
+  return {reset:()=>go(0,false),go};
+}
+const newsCar=car('news','newsPrev','newsNext',(i,n)=>{$('newsHead').textContent=n>1?`Canadian News · ${i+1} of ${n}`:'Canadian News'});
+const gamesCar=car('games','gamesPrev','gamesNext',(i,n)=>{$('gamesHead').textContent=n>1?`Next Games · ${i+1} of ${n}`:'Next Games'});
 function drawGames(){
   const now=new Date(),cut=new Date(now.getTime()-4*3600e3);
-  $('games').innerHTML=TEAMS.map(([t,c])=>{
+  const html=TEAMS.map(([t,c])=>{
     const week=new Date(now.getFullYear(),now.getMonth(),now.getDate()+8);
     const g=GAMES.find(g=>g[0]===t&&gDate(g[1])>=cut&&gDate(g[1])<week);
     if(!g)return '';
     const when=g?gDate(g[1]).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric',year:gDate(g[1]).getFullYear()!==now.getFullYear()?'numeric':undefined}):'';
-    return `<li><i style="background:${c}"></i><div><b>${esc(t)}</b>${g?`<span>${esc(when)}: ${esc(g[2])}</span><small>${esc(g[3])}</small>`:''}</div></li>`;
-  }).join('')||'<li class="note" style="border:0">No games for these teams in the next week.</li>';
+    return `<div class="sitem"><span class="tm"><i style="background:${c}"></i>${esc(t)}</span><b>${esc(when)}: ${esc(g[2])}</b><small>${esc(g[3])}</small></div>`;
+  }).join('')||'<div class="sitem"><b>No games in the next week</b><small>For the Bills, Blue Jays, Canada and the All Blacks.</small></div>';
+  if(html!==drawGames.last){drawGames.last=html;$('games').innerHTML=html;gamesCar.reset()}
 }
 drawGames();setInterval(drawGames,30*60*1000);
 
@@ -432,7 +436,7 @@ async function loadData(){
     if(Array.isArray(d.meals))MEALS=d.meals;
     if(Array.isArray(d.games))GAMES=d.games;
     if(d.weekLabel)WEEKLABEL=d.weekLabel;
-    if(d.updated)$('gamesNote').textContent='Games in the next 7 days. Times ET; updated '+d.updated+'.';
+    if(d.updated)$('gamesNote').textContent='Next 7 days · times ET · updated '+d.updated;
     drawMeals();drawGames();
   }catch(e){}
 }
@@ -450,12 +454,6 @@ function drawSpa(){
   $('spaText').textContent=txt;$('spa').classList.toggle('due',due);
 }
 drawSpa();setInterval(drawSpa,30*60*1000);
-
-/* Tabs */
-$('tabGames').parentElement.addEventListener('click',e=>{
-  const b=e.target.closest('[role=tab]');if(!b)return;
-  for(const t of b.parentElement.children){const on=t===b;t.setAttribute('aria-selected',on);$(t.getAttribute('aria-controls')).hidden=!on}
-});
 
 /* Canadian news: live RSS feeds, read through public RSS-to-JSON converters (the feeds themselves can't be read by a page directly) */
 const FEEDS=[['CBC News','https://www.cbc.ca/webfeed/rss/rss-topstories']];
@@ -480,12 +478,13 @@ async function loadNews(){
   if(!res[0].length)res=await Promise.all(FEEDS.map(async([n,u])=>(await getFeed(u)).slice(0,5).map(i=>({n,t:i[0],l:i[1],d:i[2]}))));
   const seen=new Set(),all=res.flat().filter(x=>!seen.has(x.l)&&seen.add(x.l)).sort((a,b)=>new Date(String(b.d).replace(' ','T'))-new Date(String(a.d).replace(' ','T'))).slice(0,5);
   if(!all.length){
-    $('news').innerHTML=['CBC News|https://www.cbc.ca/news'].map(x=>{const [n,u]=x.split('|');return `<li><a href="${u}"><b>${n}</b><small>Open the site</small></a></li>`}).join('');
+    loadNews.last='';$('news').innerHTML='<a class="sitem" href="https://www.cbc.ca/news"><b>CBC News</b><small>Headlines will appear here shortly · Open the site ›</small></a>';newsCar.reset();
     $('newsNote').textContent='Headlines could not load right now. Trying again in 30 minutes.';
     return;
   }
-  $('news').innerHTML=all.map(x=>`<li><a href="${esc(x.l)}"><b>${esc(x.t)}</b><small>${esc(x.n)}${x.d?' · '+esc(ago(x.d)):''}</small></a></li>`).join('');
-  $('newsNote').textContent='Top 5 stories from CBC News. Updates every 30 minutes.';
+  const html=all.map(x=>`<a class="sitem" href="${esc(x.l)}"><b>${esc(x.t)}</b><small>${esc(x.n)}${x.d?' · '+esc(ago(x.d)):''} · Read story ›</small></a>`).join('');
+  if(html!==loadNews.last){loadNews.last=html;$('news').innerHTML=html;newsCar.reset()}
+  $('newsNote').textContent='Top 5 stories from CBC News';
 }
 loadNews();setInterval(loadNews,30*60*1000);
 
