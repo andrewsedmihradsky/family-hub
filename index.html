@@ -534,8 +534,14 @@ async function getFeed(u){
   return [];
 }
 const ago=d=>{const t=new Date(String(d).replace(' ','T')+(/Z|[+-]\d\d:?\d\d$/.test(d)?'':'Z'));const m=Math.round((Date.now()-t)/6e4);return isNaN(m)?'':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+/* First choice: news.json, saved next to the hub every 30 minutes by the repository's GitHub job. */
+async function siteNews(){
+  try{const r=await fetch('news.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return [];const j=await r.json();
+    return (j.items||[]).filter(i=>i.title&&/^https?:/.test(i.link||'')).map(i=>({n:j.source||'CBC News',t:i.title,l:i.link,d:i.date}))}catch(e){return []}
+}
 async function loadNews(){
-  const res=await Promise.all(FEEDS.map(async([n,u])=>(await getFeed(u)).slice(0,5).map(i=>({n,t:i[0],l:i[1],d:i[2]}))));
+  let res=[await siteNews()];
+  if(!res[0].length)res=await Promise.all(FEEDS.map(async([n,u])=>(await getFeed(u)).slice(0,5).map(i=>({n,t:i[0],l:i[1],d:i[2]}))));
   const seen=new Set(),all=res.flat().filter(x=>!seen.has(x.l)&&seen.add(x.l)).sort((a,b)=>new Date(String(b.d).replace(' ','T'))-new Date(String(a.d).replace(' ','T'))).slice(0,5);
   if(!all.length){
     $('news').innerHTML=['CBC News|https://www.cbc.ca/news'].map(x=>{const [n,u]=x.split('|');return `<li><a href="${u}"><b>${n}</b><small>Open the site</small></a></li>`}).join('');
