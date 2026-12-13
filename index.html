@@ -341,13 +341,41 @@ setInterval(()=>{const d=new Date().toDateString();if(d!==drawMeals.last){drawMe
 drawMeals();
 
 /* Upcoming games, from official schedules and news as of 2026-12-12. [team, colour, date (ET; "T" time if known), game, detail] */
-const TEAMS=[['Buffalo Bills','#00338d'],['Toronto Blue Jays','#134a8e'],['Canada men\'s soccer','#d80621'],['Canada women\'s soccer','#d80621'],['Canada men\'s rugby','#b8102b'],['Canada women\'s rugby','#b8102b'],['All Blacks','#111111']];
+const TEAMS=[['Buffalo Bills','#00338d'],['Hamilton Havoc','#c8371d'],['Toronto Blue Jays','#134a8e'],['Canada men\'s soccer','#d80621'],['Canada women\'s soccer','#d80621'],['Canada men\'s rugby','#b8102b'],['Canada women\'s rugby','#b8102b'],['All Blacks','#111111']];
 let GAMES=[
 ['Buffalo Bills','2026-12-13T20:20','at Green Bay Packers','8:20 p.m. · NBC'],
 ['Buffalo Bills','2026-12-19T20:20','vs Chicago Bears','8:20 p.m. · Highmark Stadium'],
 ['Buffalo Bills','2026-12-25T16:30','at Denver Broncos','Christmas, 4:30 p.m. · Netflix'],
 ['Buffalo Bills','2027-01-03T13:00','at Miami Dolphins','1 p.m.'],
 ['Buffalo Bills','2027-01-10T13:00','vs New York Jets','1 p.m. · last regular-season game'],
+['Hamilton Havoc','2026-12-13T14:00','vs Ottawa Charge','Home opener, 2 p.m. · TD Coliseum · TSN5'],
+['Hamilton Havoc','2026-12-17T19:00','vs San Jose Sea Lions','7 p.m. · TD Coliseum · TSN5'],
+['Hamilton Havoc','2026-12-26T19:00','vs Toronto Sceptres','7 p.m. · TD Coliseum'],
+['Hamilton Havoc','2026-12-29T19:00','at Montréal Victoire','7 p.m. · Place Bell, Laval'],
+['Hamilton Havoc','2026-12-31T20:00','at Minnesota Frost','8 p.m. · Grand Casino Arena, St. Paul'],
+['Hamilton Havoc','2027-01-03T15:00','vs Vegas Vanguards','3 p.m. · TD Coliseum · TSN'],
+['Hamilton Havoc','2027-01-05T19:00','vs Detroit Clutch','7 p.m. · TD Coliseum'],
+['Hamilton Havoc','2027-01-10T14:00','at New York Sirens','2 p.m. · Prudential Center, Newark'],
+['Hamilton Havoc','2027-01-14T22:00','at Seattle Torrent','10 p.m. · Climate Pledge Arena, Seattle'],
+['Hamilton Havoc','2027-01-16T15:00','at Vancouver Goldeneyes','3 p.m. · Pacific Coliseum, Vancouver'],
+['Hamilton Havoc','2027-01-19T22:00','at San Jose Sea Lions','10 p.m. · SAP Center, San Jose'],
+['Hamilton Havoc','2027-01-21T22:00','at Vegas Vanguards','10 p.m. · T-Mobile Arena, Las Vegas'],
+['Hamilton Havoc','2027-01-26T19:00','vs Boston Fleet','7 p.m. · TD Coliseum'],
+['Hamilton Havoc','2027-01-28T19:00','vs Seattle Torrent','7 p.m. · TD Coliseum · TSN'],
+['Hamilton Havoc','2027-01-30T14:00','vs Toronto Sceptres','Takeover Tour, 2 p.m. · Saskatoon'],
+['Hamilton Havoc','2027-02-03T18:30','at Ottawa Charge','Takeover Tour, 6:30 p.m. · Halifax'],
+['Hamilton Havoc','2027-02-10T19:00','vs Boston Fleet','7 p.m. · TD Coliseum'],
+['Hamilton Havoc','2027-02-15','vs Ottawa Charge','Takeover Tour · Calgary · time to be confirmed'],
+['Hamilton Havoc','2027-02-19T19:00','at Detroit Clutch','7 p.m. · Little Caesars Arena, Detroit'],
+['Hamilton Havoc','2027-02-23T19:00','vs New York Sirens','7 p.m. · TD Coliseum'],
+['Hamilton Havoc','2027-02-28T13:00','vs Montréal Victoire','1 p.m. · TD Coliseum'],
+['Hamilton Havoc','2027-03-10T19:00','at Toronto Sceptres','7 p.m. · Coca-Cola Coliseum, Toronto'],
+['Hamilton Havoc','2027-03-14T13:00','at New York Sirens','Takeover Tour, 1 p.m. · KeyBank Center, Buffalo'],
+['Hamilton Havoc','2027-03-24T19:00','vs Vancouver Goldeneyes','7 p.m. · TD Coliseum'],
+['Hamilton Havoc','2027-03-28T14:00','vs Minnesota Frost','2 p.m. · TD Coliseum'],
+['Hamilton Havoc','2027-04-03T14:00','at Ottawa Charge','2 p.m. · Canadian Tire Centre, Ottawa'],
+['Hamilton Havoc','2027-04-10T15:00','at Boston Fleet','3 p.m. · Agganis Arena, Boston'],
+['Hamilton Havoc','2027-04-18','vs New York Sirens','Last regular-season game · TD Coliseum · time TBA'],
 ['Toronto Blue Jays','2027-02-19','at Pittsburgh Pirates','First spring training game, Bradenton'],
 ['Toronto Blue Jays','2027-03-25','at New York Yankees','Opening Day'],
 ['Toronto Blue Jays','2027-04-02','vs Seattle Mariners','Home opener, Rogers Centre'],
@@ -385,7 +413,7 @@ function drawGames(){
     if(!g)return '';
     const when=g?gDate(g[1]).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric',year:gDate(g[1]).getFullYear()!==now.getFullYear()?'numeric':undefined}):'';
     return `<div class="sitem"><span class="tm"><i style="background:${c}"></i>${esc(t)}</span><b>${esc(when)}: ${esc(g[2])}</b><small>${esc(g[3])}</small></div>`;
-  }).join('')||'<div class="sitem"><b>No games in the next week</b><small>For the Bills, Blue Jays, Canada and the All Blacks.</small></div>';
+  }).join('')||'<div class="sitem"><b>No games in the next week</b><small>For the Bills, Havoc, Blue Jays, Canada and the All Blacks.</small></div>';
   if(html!==drawGames.last){drawGames.last=html;$('games').innerHTML=html;gamesCar.reset()}
 }
 drawGames();setInterval(drawGames,30*60*1000);
