@@ -144,11 +144,13 @@ main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;pad
 .sitem{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;gap:4px;overflow:hidden;color:var(--ink);text-decoration:none}
 .sitem b{font-size:clamp(17px,1.7vw,21px);line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .sitem small{font-size:13px;color:var(--mute)}
-.sitem .tm{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;background:none;padding:0;border-radius:0}
+.sitem .tm{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:14px;font-weight:700;background:none;padding:0;border-radius:0}
 #games .sitem b{font-size:17px;-webkit-line-clamp:2}
 .scard .shead h2{font-size:15px}
 .scard .mnav button{height:36px;width:40px}
 .sitem .tm i{width:12px;height:12px;border-radius:50%;flex:none}
+.sitem .gdate{flex:none;width:auto;margin-left:auto;font-size:14px;font-weight:700;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 9px}
+.sitem .gdate.soon{background:var(--coral);border-color:var(--coral);color:#fff}
 .minis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;flex:none}
 .mini{display:flex;align-items:center;gap:10px;padding:8px 14px;min-height:44px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;text-align:left;font-size:14px;line-height:1.3}
 .mini b{flex:none;font-size:13px;font-weight:700;color:#fff;background:#4b5b84;border-radius:10px;padding:3px 9px}
@@ -412,7 +414,10 @@ function drawGames(){
     const g=GAMES.find(g=>g[0]===t&&gDate(g[1])>=cut&&gDate(g[1])<week);
     if(!g)return '';
     const when=g?gDate(g[1]).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric',year:gDate(g[1]).getFullYear()!==now.getFullYear()?'numeric':undefined}):'';
-    return `<div class="sitem"><span class="tm"><i style="background:${c}"></i>${esc(t)}</span><b>${esc(when)}: ${esc(g[2])}</b><small>${esc(g[3])}</small></div>`;
+    const gd=gDate(g[1]),d0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),dn=Math.round((new Date(gd.getFullYear(),gd.getMonth(),gd.getDate())-d0)/864e5);
+    const full=gd.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});
+    const dateTxt=(dn===0?'Today · ':dn===1?'Tomorrow · ':'')+full;
+    return `<div class="sitem"><span class="tm"><i style="background:${c}"></i>${esc(t)}<span class="gdate${dn<=1?' soon':''}">${esc(dateTxt)}</span></span><b>${esc(g[2])}</b><small>${esc(g[3])}</small></div>`;
   }).join('')||'<div class="sitem"><b>No games in the next week</b><small>For the Bills, Havoc, Blue Jays, Canada and the All Blacks.</small></div>';
   if(html!==drawGames.last){drawGames.last=html;$('games').innerHTML=html;gamesCar.reset()}
 }
