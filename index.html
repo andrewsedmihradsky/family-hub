@@ -468,6 +468,7 @@ async function loadData(){
     const d=await r.json();
     if(Array.isArray(d.meals))MEALS=d.meals;
     if(Array.isArray(d.games))GAMES=d.games;
+    if(/^\d{4}-\d\d-\d\d$/.test(d.week))WEEK=d.week;
     if(d.weekLabel)WEEKLABEL=d.weekLabel;
     if(d.updated)$('gamesNote').textContent='Next 7 days · times ET · updated '+d.updated;
     drawMeals();drawGames();

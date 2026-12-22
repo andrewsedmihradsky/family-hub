@@ -1,67 +1,53 @@
 {
- "week": "2026-12-13",
- "weekLabel": "December 13",
+ "week": "2026-12-20",
+ "weekLabel": "December 20",
  "updated": "December 12",
  "meals": [
   [
    "Sunday",
-   "Simple Chicken Tacos",
+   "Chicken Meatball Parmigiana",
    "Chicken",
-   30,
-   "https://smittenkitchen.com/2026/09/simple-chicken-tacos/"
+   45,
+   "https://simplehomeedit.com/recipe/chicken-meatball-parmigiana/"
   ],
   [
    "Monday",
-   "Sesame Soy Dumpling Salad",
+   "Black Bean and Vegetable Bake",
    "Vegetarian",
-   35,
-   "https://simplehomeedit.com/recipe/sesame-soy-dumpling-salad/"
+   50,
+   "https://smittenkitchen.com/2024/05/black-bean-and-vegetable-bake/"
   ],
   [
    "Tuesday",
-   "Fish and Chips",
-   "Fish",
-   35,
+   "Dinner out",
+   "",
+   null,
    ""
   ],
   [
    "Wednesday",
-   "Oven-baked Chicken Kebabs",
+   "Chicken, Leek and Rice Soup",
    "Chicken",
-   35,
-   "https://simplehomeedit.com/recipe/juicy-oven-baked-chicken-kebabs/"
-  ],
-  [
-   "Sun or Mon",
-   "Cinnamon Roll Cookies",
-   "Baking",
-   null,
-   "https://bromabakery.com/cinnamon-roll-cookies/"
-  ],
-  [
-   "Sun or Mon",
-   "Confetti Cookies",
-   "Baking",
-   null,
-   "https://smittenkitchen.com/2016/05/confetti-cookies/"
+   40,
+   "https://smittenkitchen.com/2020/03/chicken-leek-and-rice-soup/"
   ],
   [
    "Thursday",
-   "Dinner out",
+   "Christmas Eve",
    "",
    null,
    ""
   ],
   [
    "Friday",
-   "Leftovers or an easy night",
+   "Christmas Day",
    "",
    null,
    ""
   ],
   [
    "Saturday",
-   "Dinner out",
+   "Night off / leftovers",
    "",
    null,
    ""
